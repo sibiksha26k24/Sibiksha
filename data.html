@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Visualization Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    canvas {
+      width: 100% !important;
+      height: 250px !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 Data Visualization Dashboard</h1>
+  </header>
+
+  <section class="dashboard">
+    <div class="card">
+      <h3>Sales Over Time</h3>
+      <canvas id="lineChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Product Categories</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Market Share</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+  </section>
+
+  <script>
+    // Line Chart (Sales over months)
+    new Chart(document.getElementById("lineChart"), {
+      type: "line",
+      data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+        datasets: [{
+          label: "Sales ($)",
+          data: [500, 700, 800, 650, 900, 1100],
+          borderColor: "blue",
+          fill: false,
+          tension: 0.3
+        }]
+      }
+    });
+
+    // Bar Chart (Product categories)
+    new Chart(document.getElementById("barChart"), {
+      type: "bar",
+      data: {
+        labels: ["Electronics", "Clothing", "Food", "Toys", "Books"],
+        datasets: [{
+          label: "Units Sold",
+          data: [120, 90, 150, 60, 80],
+          backgroundColor: ["#3498db","#2ecc71","#e67e22","#9b59b6","#f1c40f"]
+        }]
+      }
+    });
+
+    // Pie Chart (Market Share)
+    new Chart(document.getElementById("pieChart"), {
+      type: "pie",
+      data: {
+        labels: ["Brand A", "Brand B", "Brand C", "Brand D"],
+        datasets: [{
+          data: [40, 25, 20, 15],
+          backgroundColor: ["#1abc9c","#e74c3c","#8e44ad","#f39c12"]
+        }]
+      }
+    });
+  </script>
+</body>
+</html>
